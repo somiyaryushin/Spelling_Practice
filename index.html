@@ -166,15 +166,15 @@ body.session .home{display:none!important}
 
 <section class="grid home">
   <div class="card">
-    <div class="head"><h2>Queue (<span id="nQ">0</span>)</h2><span class="btns"><button class="sm" data-export="queue">Export .txt</button><button class="sm danger" data-clear="queue">Clear</button></span></div>
+    <div class="head"><h2>Queue (<span id="nQ">0</span>)</h2><span class="btns"><button class="sm" data-export="queue">Export .txt</button><button class="sm" data-copy="queue">Copy</button><button class="sm danger" data-clear="queue">Clear</button></span></div>
     <ul id="lQueue"></ul>
   </div>
   <div class="card">
-    <div class="head"><h2>Words I Know (<span id="nK">0</span>)</h2><span class="btns"><button class="sm" data-export="known">Export .txt</button><button class="sm danger" data-clear="known">Clear</button></span></div>
+    <div class="head"><h2>Words I Know (<span id="nK">0</span>)</h2><span class="btns"><button class="sm" data-export="known">Export .txt</button><button class="sm" data-copy="known">Copy</button><button class="sm danger" data-clear="known">Clear</button></span></div>
     <ul id="lKnown"></ul>
   </div>
   <div class="card">
-    <div class="head"><h2>Words I Don’t Know (<span id="nU">0</span>)</h2><span class="btns"><button class="sm" data-export="unknown">Export .txt</button><button class="sm danger" data-clear="unknown">Clear</button></span></div>
+    <div class="head"><h2>Words I Don’t Know (<span id="nU">0</span>)</h2><span class="btns"><button class="sm" data-export="unknown">Export .txt</button><button class="sm" data-copy="unknown">Copy</button><button class="sm danger" data-clear="unknown">Clear</button></span></div>
     <ul id="lUnknown"></ul>
   </div>
 </section>
@@ -547,6 +547,21 @@ document.addEventListener("click",function(e){
   }).catch(function(err){
     $("exMsg").textContent=err&&err.code==="declined"?"Export cancelled.":"Couldn’t save the file here.";
   });
+});
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-copy]");if(!b)return;
+  var list=S[b.dataset.copy].slice();
+  if(!list.length){$("exMsg").textContent="That list is empty — nothing to copy.";return}
+  var text=list.join("\n");
+  function done(){$("exMsg").textContent="Copied "+list.length+" word"+(list.length===1?"":"s")+" to your clipboard."}
+  function legacy(){
+    var t=document.createElement("textarea"),ok=false;
+    t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();
+    try{ok=document.execCommand("copy")}catch(x){}
+    t.remove();
+    if(ok)done();else $("exMsg").textContent="Couldn’t copy automatically.";
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(legacy);else legacy();
 });
 render();
 })();
