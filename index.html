@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spelling Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+:root{--bg:#f3e9d2;--card:#f8f0de;--text:#5b4636;--muted:#9a8268;--line:#e2d3b0;--accent:#cc7253;--accent-t:#fff6e2;--ok:#4f7a2f;--okbg:#e3ebc4;--bad:#a8322a;--badbg:#f3d2c0;--chip:#eadcbc;--shadow:rgba(120,85,40,.28);--hair:rgba(120,85,40,.13);--blue:#7d9bb0;--hover:#dfe5e0;--mustard:#e3b25a;--teal:#5f8f87;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#30251c;--card:#382b21;--text:#dccaa8;--muted:#a58d6c;--line:#4a3a2b;--accent:#d98259;--accent-t:#2a1f18;--ok:#a8c97a;--okbg:#2f3a1e;--bad:#f08a78;--badbg:#4a2118;--chip:#45352a;--shadow:rgba(0,0,0,.5);--hair:rgba(255,235,200,.09);--blue:#86a9bf;--hover:#3f4b4c;--mustard:#d9aa55;--teal:#6fa59c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#30251c;--card:#382b21;--text:#dccaa8;--muted:#a58d6c;--line:#4a3a2b;--accent:#d98259;--accent-t:#2a1f18;--ok:#a8c97a;--okbg:#2f3a1e;--bad:#f08a78;--badbg:#4a2118;--chip:#45352a;--shadow:rgba(0,0,0,.5);--hair:rgba(255,235,200,.09);--blue:#86a9bf;--hover:#3f4b4c;--mustard:#d9aa55;--teal:#6fa59c;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(1200px 500px at 15% -10%,rgba(255,255,255,.35),transparent 60%),var(--bg);color:var(--text);font:17px/1.6 Lora,Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+main{max-width:880px;margin:0 auto;padding:40px 20px 72px}
+main::before{content:"";display:block;width:64px;height:10px;margin-bottom:16px;background:linear-gradient(var(--accent) 0 2px,transparent 2px 4px,var(--mustard) 4px 6px,transparent 6px 8px,var(--teal) 8px 10px)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:32px}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;margin:0}
+h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.1;font-style:italic;letter-spacing:-.01em}
+h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin-bottom:14px}
+.card{background:var(--card);border-radius:12px;padding:24px;margin-bottom:24px;box-shadow:0 1px 2px rgba(90,60,30,.06),0 12px 28px -16px var(--shadow)}
+button{font:500 .88rem/1 Lora,Georgia,serif;letter-spacing:.05em;cursor:pointer;border:0;background:var(--chip);color:var(--text);border-radius:999px;padding:11px 20px;transition:background .15s,transform .1s}
+button:hover{background:var(--hover)}
+button:active{transform:scale(.97)}
+button.primary{background:var(--accent);color:var(--accent-t)}
+button.primary:hover{background:var(--accent);filter:brightness(1.07)}
+button.danger{color:var(--bad)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.sm{padding:6px 12px;font-size:.76rem;white-space:nowrap}
+textarea,input[type=text],input[type=password]{width:100%;font:inherit;color:var(--text);background:var(--chip);border:0;border-radius:8px;padding:12px 14px}
+textarea::placeholder,input::placeholder{color:var(--muted);opacity:.8}
+textarea{min-height:100px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--blue);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{margin-top:10px;color:var(--muted);font-size:.88rem;min-height:1.3em}
+.bar{height:5px;background:var(--chip);border-radius:99px;overflow:hidden;margin:12px 0 22px}
+.bar>div{height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.stats{display:flex;gap:14px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.9rem}
+.badge{background:var(--teal);color:#fff6e2;border-radius:999px;padding:3px 12px;font-size:.7rem;text-transform:uppercase;letter-spacing:.12em}
+.pips{display:inline-flex;gap:5px;vertical-align:middle}
+.pip{width:10px;height:10px;border-radius:50%;background:var(--chip)}
+.pip.on{background:var(--ok)}
+.listen{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.hint{text-align:center;color:var(--muted);min-height:1.5em;margin:8px 0 12px;font-style:italic}
+#exTxt{color:var(--text);font-size:1.08rem}
+#defTxt{color:var(--muted);font-style:normal;font-size:.95rem}
+#answer{font-size:1.35rem;text-align:center;letter-spacing:.06em;padding:14px}
+.fb{margin-top:16px;padding:16px;border-radius:10px;text-align:center}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb b{font:600 1.4rem "Playfair Display",Georgia,serif;letter-spacing:.03em}
+.promo{margin-top:6px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.grid .card{margin:0;min-width:0}
+.grid .card:first-child{grid-column:1/-1}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px}
+.head h2{margin:0;flex:1 1 100%}
+ul{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto}
+li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 0;box-shadow:0 -1px 0 var(--hair)}
+li:first-child{box-shadow:none}
+li .w{flex:1 1 130px;min-width:130px;overflow-wrap:break-word}
+.empty{color:var(--muted);font-size:.9rem;font-style:italic}
+.overlay{position:fixed;inset:0;background:rgba(50,35,22,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.overlay[hidden]{display:none}
+.dlg{background:var(--card);border-radius:14px;box-shadow:0 20px 50px -20px rgba(0,0,0,.45);padding:24px;max-width:380px;width:100%}
+.vrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.vrow select{flex:1;min-width:200px;font:inherit;color:var(--text);background:var(--chip);border:0;border-radius:8px;padding:11px 12px}
+.vrow input[type=text],.vrow input[type=password]{flex:1;min-width:180px;width:auto}
+.rate{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.9rem}
+input[type=range]{accent-color:var(--blue)}
+::selection{background:var(--blue);color:#fff}
+.btns{display:flex;gap:6px}
+body.session .home{display:none!important}
+.hidden{display:none!important}
+.mode-row{display:flex;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Spelling Practice</h1>
+  <button class="danger home" id="resetBtn">Reset All Data</button>
+</header>
+
+<section class="card home">
+  <h2>Import words</h2>
+  <textarea id="paste" placeholder="Paste words separated by new lines, commas, or spaces…"></textarea>
+  <div class="row" style="margin-top:8px"><button class="primary" id="addBtn">Add to queue</button></div>
+  <div class="msg" id="addMsg"></div>
+</section>
+
+<section class="card home" id="aiCard">
+  <h2>AI for definitions &amp; examples</h2>
+  <div class="vrow">
+    <select id="aiProv" aria-label="AI provider"></select>
+    <input type="text" id="aiModel" placeholder="Model" autocomplete="off">
+  </div>
+  <div class="vrow" style="margin-top:8px">
+    <input type="password" id="aiKey" placeholder="API key" autocomplete="off">
+    <input type="text" id="aiBase" placeholder="Base URL, e.g. https://openrouter.ai/api/v1" autocomplete="off">
+  </div>
+  <div class="row" style="margin-top:8px"><button class="primary" id="aiSave">Save</button><button id="aiTest">Test connection</button><button class="danger" id="aiClear">Remove key</button></div>
+  <div class="msg" id="aiMsg"></div>
+  <div class="msg">Your key stays in this browser and is only sent to the provider you choose.</div>
+</section>
+
+<section class="card" id="testCard">
+  <h2>Spelling test</h2>
+  <div id="startPanel">
+    <div class="mode-row">
+      <button class="primary" id="startMain">Start test (<span id="qCount">0</span> in queue)</button>
+      <button id="startMissed">Practice missed words (<span id="mCount">0</span>)</button>
+    </div>
+    <div class="msg" id="startMsg"></div>
+  </div>
+
+  <div id="sessPanel" class="hidden">
+    <div class="stats">
+      <span class="badge" id="modeBadge"></span>
+      <span id="progTxt"></span>
+      <span>✓ <b id="scOk">0</b></span>
+      <span>✗ <b id="scBad">0</b></span>
+      <span id="streakWrap" class="hidden">Clean streak: <span class="pips" id="pips"></span> <span id="streakTxt"></span></span>
+    </div>
+    <div class="bar"><div id="barFill" style="width:0"></div></div>
+
+    <div id="askArea">
+      <div class="listen">
+        <button class="primary" id="speakBtn">🔊 Hear word</button>
+        <button id="replayBtn">↻ Replay</button>
+        <button id="hintBtn">Show hint</button>
+      </div>
+      <div class="hint" id="hintTxt"></div>
+      <div class="hint" id="exTxt"></div>
+      <div class="hint" id="defTxt"></div>
+      <div class="row" style="flex-wrap:nowrap">
+        <input type="text" id="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the spelling…">
+        <button class="primary" id="checkBtn">Check</button>
+      </div>
+    </div>
+
+    <div id="fbArea" class="hidden">
+      <div class="fb" id="fb"></div>
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="primary" id="nextBtn">Next (Enter)</button></div>
+    </div>
+
+    <div id="doneArea" class="hidden">
+      <div class="fb ok" id="doneTxt"></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button id="stopBtn">← End session</button></div>
+  </div>
+</section>
+
+<section class="card" id="voiceCard">
+  <h2>Voice</h2>
+  <div class="vrow">
+    <select id="voiceSel" aria-label="Voice"></select>
+    <label class="rate">Speed <input type="range" id="rate" min="0.6" max="1.2" step="0.05" value="0.85"> <span id="rateTxt">0.85×</span></label>
+    <button id="voiceTest">▶ Try voice</button>
+  </div>
+  <div class="msg">British voices are listed first. ★ marks the most natural-sounding ones.</div>
+</section>
+
+<section class="grid home">
+  <div class="card">
+    <div class="head"><h2>Queue (<span id="nQ">0</span>)</h2><span class="btns"><button class="sm" data-export="queue">Export .txt</button><button class="sm danger" data-clear="queue">Clear</button></span></div>
+    <ul id="lQueue"></ul>
+  </div>
+  <div class="card">
+    <div class="head"><h2>Words I Know (<span id="nK">0</span>)</h2><span class="btns"><button class="sm" data-export="known">Export .txt</button><button class="sm danger" data-clear="known">Clear</button></span></div>
+    <ul id="lKnown"></ul>
+  </div>
+  <div class="card">
+    <div class="head"><h2>Words I Don’t Know (<span id="nU">0</span>)</h2><span class="btns"><button class="sm" data-export="unknown">Export .txt</button><button class="sm danger" data-clear="unknown">Clear</button></span></div>
+    <ul id="lUnknown"></ul>
+  </div>
+</section>
+<div class="msg home" id="exMsg"></div>
+</main>
+
+<div class="overlay" id="ov" hidden>
+  <div class="dlg">
+    <p id="ovMsg" style="margin-top:0"></p>
+    <div class="row" style="justify-content:flex-end"><button id="ovNo">Cancel</button><button class="danger" id="ovYes">Confirm</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY="spelling-practice.v1", NEED=5;
+var $=function(id){return document.getElementById(id)};
+function load(){
+  try{var d=JSON.parse(localStorage.getItem(KEY));
+    if(d&&Array.isArray(d.queue))return{queue:d.queue,known:d.known||[],unknown:d.unknown||[],clean:d.clean||{}};
+  }catch(e){}
+  return{queue:[],known:[],unknown:[],clean:{}};
+}
+var S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function remove(arr,w){var i=arr.indexOf(w);if(i>-1)arr.splice(i,1)}
+
+/* ---------- confirm dialog ---------- */
+var onYes=null;
+function ask(msg,fn){$("ovMsg").textContent=msg;onYes=fn;$("ov").hidden=false}
+$("ovNo").onclick=function(){$("ov").hidden=true;onYes=null};
+$("ovYes").onclick=function(){$("ov").hidden=true;var f=onYes;onYes=null;if(f)f()};
+
+/* ---------- speech ---------- */
+function speak(w){
+  if(!("speechSynthesis" in window)){$("hintTxt").textContent="Speech isn’t supported in this browser.";return}
+  speechSynthesis.cancel();
+  var parts=[w],x=EX[w];if(x&&x.s)parts.push(x.s,w);
+  parts.forEach(function(t){var u=new SpeechSynthesisUtterance(t),v=voices[+$("voiceSel").value];
+    if(v){u.voice=v;u.lang=v.lang}else u.lang="en-GB";
+    u.rate=+$("rate").value||.85;speechSynthesis.speak(u)});
+}
+
+/* ---------- add words ---------- */
+function parse(t){
+  return t.split(/[\s,;]+/).map(function(w){return w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"").toLowerCase()}).filter(Boolean);
+}
+$("addBtn").onclick=function(){
+  var words=parse($("paste").value);
+  if(!words.length){$("addMsg").textContent="Nothing to add yet — paste some words first.";return}
+  var seen=new Set(S.queue.concat(S.known,S.unknown)),added=0,dup=0,fresh=[];
+  words.forEach(function(w){if(seen.has(w))dup++;else{seen.add(w);S.queue.push(w);fresh.push(w);added++}});
+  save();$("paste").value="";
+  $("addMsg").textContent="Added "+added+" new word"+(added===1?"":"s")+"; skipped "+dup+" duplicate"+(dup===1?"":"s")+" already in your list.";
+  render();
+  importExamples(fresh);
+};
+
+/* ---------- lists ---------- */
+function pips(n){var h="";for(var i=0;i<NEED;i++)h+='<span class="pip'+(i<n?" on":"")+'"></span>';return h}
+function renderList(id,arr,kind){
+  var el=$(id);
+  if(!arr.length){el.innerHTML='<li class="empty">Nothing here yet.</li>';return}
+  el.innerHTML=arr.map(function(w){
+    var h='<li><span class="w">'+esc(w)+'</span>';
+    if(kind==="unknown")h+='<span class="pips" title="Clean passes">'+pips(S.clean[w]||0)+'</span><button class="sm" data-act="toKnown" data-w="'+esc(w)+'" title="Move to Words I Know">→ Know</button>';
+    if(kind==="known")h+='<button class="sm" data-act="toUnknown" data-w="'+esc(w)+'" title="Move to Words I Don’t Know">→ Don’t know</button>';
+    h+='<button class="sm danger" data-act="del" data-k="'+kind+'" data-w="'+esc(w)+'" title="'+(kind==="queue"?"Remove":"Send back to queue")+'">✕</button></li>';
+    return h;
+  }).join("");
+}
+function render(){
+  renderList("lQueue",S.queue,"queue");renderList("lKnown",S.known,"known");renderList("lUnknown",S.unknown,"unknown");
+  $("nQ").textContent=S.queue.length;$("nK").textContent=S.known.length;$("nU").textContent=S.unknown.length;
+  $("qCount").textContent=S.queue.length;$("mCount").textContent=S.unknown.length;
+  $("startMain").disabled=!S.queue.length;$("startMissed").disabled=!S.unknown.length;
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");
+  if(b){
+    var w=b.dataset.w,a=b.dataset.act;
+    if(a==="toKnown"){remove(S.unknown,w);delete S.clean[w];S.known.push(w)}
+    else if(a==="toUnknown"){remove(S.known,w);S.unknown.push(w);S.clean[w]=0}
+    else if(a==="del"){var k=b.dataset.k;remove(S[k],w);delete S.clean[w];if(k!=="queue"&&S.queue.indexOf(w)<0)S.queue.push(w)}
+    save();render();return;
+  }
+  var c=e.target.closest("[data-clear]");
+  if(c){
+    var k2=c.dataset.clear,names={queue:"the queue",known:"Words I Know",unknown:"Words I Don’t Know"};
+    ask("Clear all words from "+names[k2]+"?",function(){
+      if(k2==="unknown")S.unknown.forEach(function(w){delete S.clean[w]});
+      S[k2]=[];save();render();
+    });
+  }
+});
+$("resetBtn").onclick=function(){
+  ask("Reset all data? This deletes your queue, both word lists, and all progress. It can’t be undone.",function(){
+    S={queue:[],known:[],unknown:[],clean:{}};save();endSession();$("addMsg").textContent="";render();
+  });
+};
+
+/* ---------- session ---------- */
+var sess=null;
+function startSession(mode){
+  var pool=mode==="main"?S.queue:S.unknown;
+  if(!pool.length)return;
+  sess={mode:mode,order:shuffle(pool),i:0,ok:0,bad:0,round:1,total:pool.length,word:null,phase:"ask",hint:false};
+  $("startPanel").classList.add("hidden");$("sessPanel").classList.remove("hidden");
+  document.body.classList.add("session");window.scrollTo(0,0);
+  $("modeBadge").textContent=mode==="main"?"Main test":"Missed-word practice";
+  $("streakWrap").classList.toggle("hidden",mode!=="missed");
+  nextWord();
+}
+function endSession(){
+  sess=null;try{speechSynthesis.cancel()}catch(e){}
+  $("sessPanel").classList.add("hidden");$("startPanel").classList.remove("hidden");
+  document.body.classList.remove("session");
+  $("startMsg").textContent="";
+}
+function pool(){return sess.mode==="main"?S.queue:S.unknown}
+function showDone(txt){
+  $("askArea").classList.add("hidden");$("fbArea").classList.add("hidden");$("doneArea").classList.remove("hidden");
+  $("doneTxt").innerHTML=txt+"<br>Final score: "+sess.ok+" correct, "+sess.bad+" incorrect.";
+  $("barFill").style.width="100%";sess.phase="done";sess.word=null;render();
+}
+function nextWord(){
+  var cur=pool();
+  // skip words that were moved/removed mid-session
+  while(sess.i<sess.order.length&&cur.indexOf(sess.order[sess.i])<0)sess.i++;
+  if(sess.i>=sess.order.length){
+    if(sess.mode==="missed"&&S.unknown.length){sess.order=shuffle(S.unknown);sess.i=0;sess.round++;sess.total=sess.order.length;return nextWord()}
+    return showDone(sess.mode==="main"?"🎉 Test complete!":"🎉 All missed words cleared!");
+  }
+  sess.word=sess.order[sess.i];sess.phase="ask";sess.hint=false;
+  $("doneArea").classList.add("hidden");$("fbArea").classList.add("hidden");$("askArea").classList.remove("hidden");
+  $("answer").value="";$("answer").disabled=false;$("hintTxt").textContent="";$("exTxt").textContent="";$("defTxt").textContent="";$("hintBtn").textContent="Show hint";
+  updateProgress();$("answer").focus();if(EX[sess.word])showEx(sess.word);else exOnDemand();speak(sess.word);
+}
+function updateProgress(){
+  var n=sess.i+1;
+  $("progTxt").textContent=(sess.mode==="missed"?"Round "+sess.round+" · ":"")+"Word "+Math.min(n,sess.total)+" of "+sess.total;
+  $("scOk").textContent=sess.ok;$("scBad").textContent=sess.bad;
+  $("barFill").style.width=(sess.i/sess.total*100)+"%";
+  if(sess.mode==="missed"&&sess.word){var c=S.clean[sess.word]||0;$("pips").innerHTML=pips(c);$("streakTxt").textContent=c+"/"+NEED}
+}
+function check(){
+  if(!sess||sess.phase!=="ask")return;
+  var val=$("answer").value.trim().toLowerCase();
+  if(!val)return;
+  var w=sess.word,ok=val===w,extra="";
+  if(sess.mode==="main"){
+    remove(S.queue,w);
+    if(ok){S.known.push(w);extra="Moved to Words I Know."}else{S.unknown.push(w);S.clean[w]=0;extra="Added to Words I Don’t Know."}
+  }else{
+    if(ok){
+      S.clean[w]=(S.clean[w]||0)+1;
+      if(S.clean[w]>=NEED){remove(S.unknown,w);delete S.clean[w];S.known.push(w);extra='<div class="promo">🎉 “'+esc(w)+'” spelled correctly '+NEED+' times — moved to Words I Know!</div>'}
+      else extra="Clean streak: "+S.clean[w]+"/"+NEED;
+    }else{S.clean[w]=0;extra="Clean streak reset to 0/"+NEED}
+  }
+  if(ok)sess.ok++;else sess.bad++;
+  save();
+  sess.phase="fb";sess.i++;
+  $("fb").className="fb "+(ok?"ok":"bad");
+  $("fb").innerHTML=(ok?"✓ Correct! <b>"+esc(w)+"</b>":"✗ Not quite. Correct spelling: <b>"+esc(w)+"</b>")+"<div>"+extra+"</div>";
+  $("askArea").classList.add("hidden");$("fbArea").classList.remove("hidden");
+  $("scOk").textContent=sess.ok;$("scBad").textContent=sess.bad;
+  $("barFill").style.width=(sess.i/sess.total*100)+"%";
+  render();$("nextBtn").focus();
+}
+$("startMain").onclick=function(){startSession("main")};
+$("startMissed").onclick=function(){startSession("missed")};
+$("stopBtn").onclick=endSession;
+$("checkBtn").onclick=check;
+$("nextBtn").onclick=function(){if(sess&&sess.phase==="fb")nextWord()};
+$("speakBtn").onclick=$("replayBtn").onclick=function(){if(sess&&sess.word)speak(sess.word);$("answer").focus()};
+$("hintBtn").onclick=function(){
+  if(!sess||!sess.word)return;
+  sess.hint=!sess.hint;
+  $("hintTxt").textContent=sess.hint?sess.word.length+" letters · starts with “"+sess.word[0]+"”":"";
+  $("hintBtn").textContent=sess.hint?"Hide hint":"Show hint";
+  $("answer").focus();
+};
+$("answer").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check()}});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&sess&&sess.phase==="fb"&&document.activeElement!==$("nextBtn")){e.preventDefault();nextWord()}
+});
+/* ---------- voice picker ---------- */
+var VKEY="spelling-practice.voice",voices=[],pref={};
+try{pref=JSON.parse(localStorage.getItem(VKEY))||{}}catch(e){}
+function saveVoice(){try{localStorage.setItem(VKEY,JSON.stringify(pref))}catch(e){}}
+function vScore(v){
+  var n=v.name,l=(v.lang||"").replace("_","-"),s=0;
+  if(/^en-GB/i.test(l))s+=40;else if(/^en/i.test(l))s+=8;else return -1;
+  if(/natural|neural/i.test(n))s+=100;
+  if(/online/i.test(n))s+=30;
+  if(/premium|enhanced/i.test(n))s+=60;
+  if(/libby|sonia|ryan|maisie|thomas|google uk english|daniel|serena|kate|martha|oliver|arthur/i.test(n))s+=20;
+  if(/compact|espeak/i.test(n))s-=30;
+  return s;
+}
+function loadVoices(){
+  if(!("speechSynthesis" in window))return;
+  var all=speechSynthesis.getVoices();if(!all.length)return;
+  var en=all.filter(function(v){return vScore(v)>=0});
+  voices=(en.length?en:all).slice().sort(function(a,b){return vScore(b)-vScore(a)});
+  $("voiceSel").innerHTML=voices.map(function(v,i){
+    var star=/natural|neural|premium|enhanced/i.test(v.name)?"★ ":"";
+    return '<option value="'+i+'">'+esc(star+v.name+" ("+v.lang+")")+'</option>';
+  }).join("");
+  var idx=voices.findIndex(function(v){return v.name===pref.name});
+  $("voiceSel").value=String(idx<0?0:idx);
+}
+if("speechSynthesis" in window){speechSynthesis.onvoiceschanged=loadVoices;loadVoices()}
+else $("voiceCard").classList.add("hidden");
+$("voiceSel").onchange=function(){var v=voices[+this.value];if(v){pref.name=v.name;saveVoice();speak("Hello. Let’s practise some spelling.")}};
+$("rate").value=pref.rate||.85;
+$("rateTxt").textContent=(+$("rate").value).toFixed(2)+"×";
+$("rate").oninput=function(){pref.rate=+this.value;saveVoice();$("rateTxt").textContent=(+this.value).toFixed(2)+"×"};
+$("voiceTest").onclick=function(){speak("Hello. Let’s practise some spelling.")};
+
+/* ---------- AI provider (definitions & example sentences) ---------- */
+var AKEY="spelling-practice.ai";
+var AI={provider:"anthropic",key:"",model:"",base:""};
+try{var a0=JSON.parse(localStorage.getItem(AKEY));if(a0)for(var k0 in a0)AI[k0]=a0[k0]}catch(e){}
+if(["anthropic","openai","gemini","custom"].indexOf(AI.provider)<0)AI.provider="anthropic";
+function saveAI(){try{localStorage.setItem(AKEY,JSON.stringify(AI))}catch(e){}}
+var DEF={anthropic:"claude-haiku-5-5",openai:"gpt-4o-mini",gemini:"gemini-2.5-flash",custom:""};
+var PROV={anthropic:"Anthropic (Claude)",openai:"OpenAI",gemini:"Google Gemini",custom:"Custom (OpenAI-compatible)"};
+
+function parseJson(t){
+  t=String(t||"").replace(/```json|```/g,"");
+  var a=t.indexOf("{"),b=t.lastIndexOf("}");
+  if(a<0||b<a)throw{code:"parse"};
+  return JSON.parse(t.slice(a,b+1));
+}
+function aiJson(prompt){
+  var p=AI.provider;
+  if(!AI.key&&p!=="custom")return Promise.reject({code:"nokey"});
+  var model=AI.model||DEF[p],url,body,pull,h={"Content-Type":"application/json"};
+  if(p==="anthropic"){
+    url="https://api.anthropic.com/v1/messages";
+    h["x-api-key"]=AI.key;h["anthropic-version"]="2023-06-01";h["anthropic-dangerous-direct-browser-access"]="true";
+    body={model:model,max_tokens:4000,messages:[{role:"user",content:prompt}]};
+    pull=function(j){return j.content&&j.content[0]&&j.content[0].text};
+  }else if(p==="gemini"){
+    url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent";
+    h["x-goog-api-key"]=AI.key;
+    body={contents:[{parts:[{text:prompt}]}]};
+    pull=function(j){var c=j.candidates&&j.candidates[0];return c&&c.content&&c.content.parts&&c.content.parts[0].text};
+  }else{
+    var base=p==="openai"?"https://api.openai.com/v1":(AI.base||"").replace(/\/+$/,"");
+    if(!base)return Promise.reject({code:"nobase"});
+    if(!model)return Promise.reject({code:"nomodel"});
+    url=base+"/chat/completions";
+    if(AI.key)h["Authorization"]="Bearer "+AI.key;
+    body={model:model,messages:[{role:"user",content:prompt}]};
+    pull=function(j){return j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content};
+  }
+  return fetch(url,{method:"POST",headers:h,body:JSON.stringify(body)})
+    .catch(function(){throw{code:"network"}})
+    .then(function(r){
+      return r.json().catch(function(){return{}}).then(function(j){
+        if(!r.ok){var m=j&&j.error&&(j.error.message||j.error);throw{code:"http",msg:typeof m==="string"?m:"HTTP "+r.status}}
+        return parseJson(pull(j));
+      });
+    });
+}
+function aiErr(err){
+  var c=err&&err.code;
+  if(c==="nokey")return "Add your API key in the AI settings first.";
+  if(c==="nobase")return "Enter the provider’s base URL in the AI settings.";
+  if(c==="nomodel")return "Enter a model name in the AI settings.";
+  if(c==="network")return "Couldn’t reach the AI provider. Check the key, your connection and the base URL.";
+  if(c==="http")return "The AI provider said: "+err.msg;
+  if(c==="parse")return "The AI reply wasn’t in the expected format. Try again.";
+  return "The AI isn’t available right now.";
+}
+
+/* settings panel */
+function syncAiUi(){
+  var p=AI.provider;
+  $("aiProv").value=p;
+  $("aiBase").classList.toggle("hidden",p!=="custom");
+  $("aiModel").placeholder="Model (default: "+(DEF[p]||"required")+")";
+  $("aiKey").placeholder=p==="custom"?"API key (optional for local models)":"API key";
+}
+Object.keys(PROV).forEach(function(k){
+  var o=document.createElement("option");o.value=k;o.textContent=PROV[k];$("aiProv").appendChild(o);
+});
+$("aiKey").value=AI.key;$("aiModel").value=AI.model;$("aiBase").value=AI.base;
+syncAiUi();
+function readAi(){AI.provider=$("aiProv").value;AI.key=$("aiKey").value.trim();AI.model=$("aiModel").value.trim();AI.base=$("aiBase").value.trim();saveAI()}
+$("aiProv").onchange=function(){AI.provider=this.value;syncAiUi()};
+$("aiSave").onclick=function(){readAi();$("aiMsg").textContent="Saved on this device."};
+$("aiTest").onclick=function(){
+  readAi();$("aiMsg").textContent="Testing…";
+  aiJson('Reply with only this JSON: {"ok": true}').then(function(){$("aiMsg").textContent="Connected ✓"}).catch(function(err){$("aiMsg").textContent=aiErr(err)});
+};
+$("aiClear").onclick=function(){AI.key="";$("aiKey").value="";saveAI();$("aiMsg").textContent="Key removed from this device."};
+
+/* ---------- definitions & example sentences ---------- */
+var XKEY="spelling-practice.examples",EX={};
+try{EX=JSON.parse(localStorage.getItem(XKEY))||{}}catch(e){}
+function saveEx(){try{localStorage.setItem(XKEY,JSON.stringify(EX))}catch(e){}}
+function fetchExamples(words){
+  var need=words.filter(function(w){return !EX[w]});
+  if(!need.length)return Promise.resolve();
+  var prompt='For each word below give: "p" its part of speech, "d" a clear dictionary-style definition (max 20 words, simple language), and "s" ONE natural example sentence (8 to 14 words) that uses the word exactly as written. Reply with ONLY a JSON object mapping each word to {"p": ..., "d": ..., "s": ...}. Words: '+JSON.stringify(need);
+  return aiJson(prompt).then(function(r){
+    var m={};Object.keys(r||{}).forEach(function(k){m[k.toLowerCase()]=r[k]});
+    need.forEach(function(w){var x=m[w];if(x&&x.s)EX[w]={s:String(x.s),d:String(x.d||""),p:String(x.p||"")}});
+    saveEx();
+  });
+}
+function importExamples(words){
+  var need=words.filter(function(w){return !EX[w]}),chunks=[],done=0;
+  if(!need.length)return;
+  for(var i=0;i<need.length;i+=25)chunks.push(need.slice(i,i+25));
+  var base=$("addMsg").textContent;
+  $("addMsg").textContent=base+" Fetching definitions and examples…";
+  chunks.reduce(function(p,c){
+    return p.then(function(){return fetchExamples(c)}).then(function(){done+=c.length;$("addMsg").textContent=base+" Definitions ready for "+done+" of "+need.length+"…"});
+  },Promise.resolve()).then(function(){
+    $("addMsg").textContent=base+" Definitions and examples ready.";
+  }).catch(function(err){
+    $("addMsg").textContent=base+" "+aiErr(err)+" They’ll be retried as each word comes up in a test.";
+  });
+}
+function mask(s,w){var l=s.toLowerCase(),o="",i=0,j;while(w&&(j=l.indexOf(w,i))>-1){o+=s.slice(i,j)+"_____";i=j+w.length}return o+s.slice(i)}
+function showEx(w){
+  var x=EX[w];
+  if(!x){$("exTxt").textContent="";$("defTxt").textContent="";return}
+  $("exTxt").textContent=x.s?"“"+mask(x.s,w)+"”":"";
+  var d=x.d||x.m;
+  $("defTxt").textContent=d?"Definition"+(x.p?" ("+x.p+")":"")+": "+mask(d,w):"";
+}
+function exOnDemand(){
+  if(!sess||!sess.word)return;
+  var w=sess.word;
+  $("defTxt").textContent="Getting the definition…";
+  fetchExamples([w]).then(function(){
+    if(sess&&sess.word===w){showEx(w);speak(w)}
+  }).catch(function(err){
+    if(sess&&sess.word===w)$("defTxt").textContent=aiErr(err);
+  });
+}
+
+/* ---------- export .txt ---------- */
+var FNAMES={queue:"queue",known:"words-i-know",unknown:"words-i-dont-know"};
+function downloadText(name,text){
+  try{
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+    a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+    return Promise.resolve();
+  }catch(e){return Promise.reject(e)}
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-export]");if(!b)return;
+  var k=b.dataset.export,list=S[k].slice();
+  if(!list.length){$("exMsg").textContent="That list is empty — nothing to export.";return}
+  var name=FNAMES[k]+".txt";
+  downloadText(name,list.join("\n")+"\n").then(function(){
+    $("exMsg").textContent="Saved "+name+" ("+list.length+" word"+(list.length===1?"":"s")+").";
+  }).catch(function(err){
+    $("exMsg").textContent=err&&err.code==="declined"?"Export cancelled.":"Couldn’t save the file here.";
+  });
+});
+render();
+})();
+</script>
+</body>
+</html>
